@@ -1,0 +1,30 @@
+class SoccerAgent:
+    def __init__(self):
+        self.ball_near = False
+        self.opponent_near = False
+
+    def sense(self, ball_near, opponent_near):
+        self.ball_near = ball_near
+        self.opponent_near = opponent_near
+
+    def act(self):
+        if self.ball_near and not self.opponent_near:
+            return "Kick ball towards goal ⚽"
+        elif self.ball_near and self.opponent_near:
+            return "Pass ball to teammate 🤝"
+        else:
+            return "Move towards ball 🏃"
+
+# Simulation
+agent = SoccerAgent()
+
+situations = [
+    (False, False),
+    (True, False),
+    (True, True)
+]
+
+for i, situation in enumerate(situations):
+    agent.sense(situation[0], situation[1])
+    action = agent.act()
+    print(f"Situation {i+1}: {action}")
